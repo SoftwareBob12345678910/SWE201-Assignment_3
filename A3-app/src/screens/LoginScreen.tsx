@@ -21,6 +21,8 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
     async (values) => {
       try {
         await login(values);
+        // Navigation will happen automatically when isAuthenticated changes
+        // Show brief success message
         setToastMessage(MESSAGES.LOGIN_SUCCESS);
         setToastType('success');
         setToastVisible(true);

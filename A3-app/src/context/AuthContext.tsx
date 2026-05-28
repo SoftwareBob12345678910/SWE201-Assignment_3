@@ -40,13 +40,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           payload: { user: userInfo, token },
         });
       } else {
+        // No token found, just clear loading
         dispatch({ type: AUTH_ACTIONS.SET_LOADING, payload: false });
       }
     } catch (error) {
-      dispatch({
-        type: AUTH_ACTIONS.SET_ERROR,
-        payload: 'Failed to restore session',
-      });
+      console.error('Token restore error:', error);
+      // Clear loading on error
+      dispatch({ type: AUTH_ACTIONS.SET_LOADING, payload: false });
     }
   }, []);
 
@@ -57,14 +57,17 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const response = await apiService.login(credentials);
       const { user, token } = response.data.data;
       
+      // Save token and user info before dispatching
       await saveAuthToken(token);
       await saveUserInfo(user);
       
+      // Dispatch login success
       dispatch({
         type: AUTH_ACTIONS.LOGIN_SUCCESS,
         payload: { user, token },
       });
     } catch (error: any) {
+      console.error('Login error:', error);
       const errorMessage = error.response?.data?.message || 'Login failed. Please try again.';
       dispatch({
         type: AUTH_ACTIONS.SET_ERROR,
@@ -82,6 +85,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const response = await apiService.register({ name, email, password });
       const { user, token } = response.data.data;
       
+      // Save token and user info before dispatching
       await saveAuthToken(token);
       await saveUserInfo(user);
       
@@ -90,6 +94,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         payload: { user, token },
       });
     } catch (error: any) {
+      console.error('Signup error:', error);
       const errorMessage = error.response?.data?.message || 'Signup failed. Please try again.';
       dispatch({
         type: AUTH_ACTIONS.SET_ERROR,

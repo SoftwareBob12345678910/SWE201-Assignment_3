@@ -150,7 +150,7 @@ const RootNavigator: React.FC<RootNavigatorProps> = ({ isLoading }) => {
   }
 
   return (
-    <NavigationContainer theme={navTheme}>
+    <NavigationContainer theme={navTheme} key={isAuthenticated ? 'app' : 'auth'}>
       {isAuthenticated ? <AppNavigator /> : <AuthNavigator />}
     </NavigationContainer>
   );
